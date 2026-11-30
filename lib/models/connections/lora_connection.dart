@@ -112,7 +112,7 @@ class LoraConnection extends ConnectionModel {
 
       // Convertit 0/1 en bool pour les champs booléens
       if (key == SensorKeys.motion || key == SensorKeys.sound || key == SensorKeys.obstacle
-          || key == SensorKeys.vibration) {
+          || key == SensorKeys.vibration || key == SensorKeys.doorState) {
         result[key] = value == 1 || value == true;
       } else {
         result[key] = value;

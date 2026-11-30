@@ -11,6 +11,8 @@ class DetectionCard extends StatelessWidget {
   final bool obstacleValue;
   final String vibrationName;
   final bool vibrationValue;
+  final String doorStateName;
+  final bool doorStateValue;
   // gasState retiré, plus besoin ici
 
   const DetectionCard({
@@ -23,6 +25,8 @@ class DetectionCard extends StatelessWidget {
     required this.obstacleValue,
     required this.vibrationName,
     required this.vibrationValue,
+    required this.doorStateName,
+    required this.doorStateValue,
     // gasState retiré des paramètres
   });
 
@@ -41,7 +45,8 @@ class DetectionCard extends StatelessWidget {
               active: obstacleValue, onLabel: 'Présent', offLabel: 'Aucun'),
           AppBoolRow(icon: Icons.vibration, label: vibrationName,
               active: vibrationValue, onLabel: 'Détectée', offLabel: 'Aucune'),
-          // AppStatusRow du gaz supprimée d'ici
+          AppBoolRow(icon: Icons.door_front_door_outlined, label: doorStateName,
+              active: doorStateValue, onLabel: 'Ouverte', offLabel: 'Fermée'),
         ],
       ),
     );

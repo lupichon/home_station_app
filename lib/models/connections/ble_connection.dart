@@ -167,6 +167,7 @@ class BleConnection extends ConnectionModel {
       final sound     = (flags >> 1) & 0x01 == 1;
       final obstacle  = (flags >> 2) & 0x01 == 1;
       final vibration = (flags >> 3) & 0x01 == 1;
+      final doorState = (flags >> 4) & 0x01 == 1;
 
       _controller.add({
         SensorKeys.temperature: temperature,
@@ -181,6 +182,7 @@ class BleConnection extends ConnectionModel {
         SensorKeys.pressure:    pressure,
         SensorKeys.voc:         voc,
         SensorKeys.nox:         nox,
+        SensorKeys.doorState:   doorState,
       });
     } catch (e) {
       debugPrint('BLE parse error: $e');

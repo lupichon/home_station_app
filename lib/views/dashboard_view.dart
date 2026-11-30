@@ -45,6 +45,7 @@ class DashboardView extends StatelessWidget {
     final sound         = boolVal(m.sound);
     final obstacle      = boolVal(m.obstacle);
     final vibration     = boolVal(m.vibration);
+    final doorState     = boolVal(m.doorState);
     final score         = sensorCtrl.roomScore;
 
     return Scaffold(
@@ -138,6 +139,7 @@ class DashboardView extends StatelessWidget {
               (title: m.sound.name, fieldKey: m.sound.key, unit: m.sound.unit),
               (title: m.obstacle.name, fieldKey: m.obstacle.key, unit: m.obstacle.unit),
               (title: m.vibration.name, fieldKey: m.vibration.key, unit: m.vibration.unit),
+              (title: m.doorState.name, fieldKey: m.doorState.key, unit: m.doorState.unit),
             ]),
             child: DetectionCard(
               motionName: m.motion.name,
@@ -148,6 +150,8 @@ class DashboardView extends StatelessWidget {
               obstacleValue: obstacle,
               vibrationName: m.vibration.name,
               vibrationValue: vibration,
+              doorStateName: m.doorState.name,
+              doorStateValue: doorState,
             ),
           ),
           const SizedBox(height: 20),

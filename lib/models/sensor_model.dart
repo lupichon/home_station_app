@@ -14,6 +14,7 @@ class SensorKeys {
   static const pressure    = 'PRESSURE';
   static const voc         = 'VOC';
   static const nox         = 'NOX';
+  static const doorState   = 'DOORSTATE';
   static const flags       = 'FLAGS';
   static const measurementTimestamp = '_measurementTimestamp';
   static const flagMasks = <String, int>{
@@ -21,6 +22,7 @@ class SensorKeys {
     sound: 0x02,
     obstacle: 0x04,
     vibration: 0x08,
+    doorState: 0x10,
   };
 }
 
@@ -57,9 +59,10 @@ class SensorsModel {
   final pressure    = Sensor(name: 'Pressure',   key: SensorKeys.pressure,    unit: 'hPa');
   final voc         = Sensor(name: 'VOC',        key: SensorKeys.voc);
   final nox         = Sensor(name: 'NOx',        key: SensorKeys.nox);
+  final doorState   = Sensor(name: 'Door State', key: SensorKeys.doorState);
 
   late final List<Sensor> all = [
     temperature, humidity, co2, luminosity, motion, obstacle,
-    sound, vibration, gasRaw, pressure, voc, nox,
+    sound, vibration, gasRaw, pressure, voc, nox, doorState,
   ];
 }
